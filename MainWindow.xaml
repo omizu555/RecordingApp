@@ -1,0 +1,24 @@
+﻿<Window x:Class="RecordingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RecordingApp"
+        mc:Ignorable="d"
+        Title="録音アプリ" Height="340" Width="400">
+    <StackPanel Margin="20">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="マイク:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="DeviceComboBox" Width="180" />
+        </StackPanel>
+        <CheckBox x:Name="PcCheckBox" Content="PC音声を録音する" IsChecked="True" Margin="0,0,0,5"/>
+        <CheckBox x:Name="MicCheckBox" Content="マイク音声を録音する" IsChecked="True" Margin="0,0,0,10"/>
+        <TextBlock Text="PC音声レベル" FontWeight="Bold"/>
+        <ProgressBar x:Name="PcLevelMeter" Height="20" Minimum="0" Maximum="1" Margin="0,0,0,10"/>
+        <TextBlock Text="マイク音声レベル" FontWeight="Bold"/>
+        <ProgressBar x:Name="MicLevelMeter" Height="20" Minimum="0" Maximum="1" Margin="0,0,0,10"/>
+        <Button x:Name="StartButton" Content="録音開始" Width="100" Margin="0,0,0,10" Click="StartButton_Click"/>
+        <Button x:Name="StopButton" Content="録音停止" Width="100" IsEnabled="False" Click="StopButton_Click"/>
+        <TextBlock x:Name="TimeText" FontSize="16" Margin="0,10,0,0" Text="00:00:00"/>
+    </StackPanel>
+</Window>
